@@ -235,6 +235,7 @@ tailwind.config = {
   .pile .p1 { left: 0; top: 18px; transform: rotate(-7deg); z-index: 1; }
   .pile .p2 { right: 0; top: 0; transform: rotate(5deg); z-index: 2; }
   .pile .p3 { left: 26%; top: 120px; transform: rotate(-1.5deg); z-index: 3; }
+  .pile:not(.four) { width: calc(100% - 40px); max-width: 360px; margin-left: auto; margin-right: auto; }
   .pile.four { height: auto; margin: 4px 0 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
   .pile.four figure { position: relative; left: auto; right: auto; top: auto; z-index: auto; padding: 5px 5px 16px; }
   .pile.four img { width: 100%; height: auto; aspect-ratio: 1 / 1; }
@@ -305,12 +306,12 @@ tailwind.config = {
     <!-- Portada -->
     <section class="relative w-full">
       <div class="relative w-full h-[26rem] overflow-hidden sm:rounded-b-lg">
-        <img data-photo="" src="img/paisaje.jpg" alt="Lago de montaña entre pinos en la Vall d'Aran" class="w-full h-full object-cover object-center">
+        <img data-photo="" src="img/paisaje.jpg" alt="Lago de montaña entre pinos en el Valle de Arán" class="w-full h-full object-cover object-center">
         <div class="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/60 to-transparent"></div>
         <div class="hero-frame" aria-hidden="true"></div>
         <div class="absolute inset-x-0 bottom-0 p-page-margin pb-gutter-xl flex flex-col gap-gutter-sm text-light-on-primary">
-          <p class="font-mono text-mono-md tabular-nums"><span class="whitespace-nowrap"><span data-l="ca">Dissabte · 24 · 07 · 2027</span><span data-l="es">Sábado · 24 · 07 · 2027</span></span><span class="hidden sm:inline"> · </span><br class="sm:hidden"><span class="whitespace-nowrap">Salardú, Vall d'Aran</span></p>
-          <p class="font-script text-[56px] leading-[60px] sm:text-[76px] sm:leading-[80px] font-normal text-[#D3E2D6]">Carla &amp; Ricard</p>
+          <p class="font-mono text-mono-md tabular-nums"><span class="whitespace-nowrap"><span data-l="ca">Dissabte · 24 · 07 · 2027</span><span data-l="es">Sábado · 24 · 07 · 2027</span></span><span class="hidden sm:inline"> · </span><br class="sm:hidden"><span class="whitespace-nowrap"><span data-l="ca">Salardú, Vall d'Aran</span><span data-l="es">Salardú, Valle de Arán</span></span></p>
+          <p class="font-script text-[50px] leading-[56px] sm:text-[76px] sm:leading-[80px] font-normal text-[#D3E2D6]">Carla &amp; Ricard</p>
           <h1 class="font-headline text-display-lg-mobile sm:text-[44px] sm:leading-[50px]" style="text-wrap: balance"><span data-l="ca">&nbsp; Ens casem!</span><span data-l="es">&nbsp; ¡Nos casamos!</span></h1>
         </div>
       </div>
@@ -331,7 +332,7 @@ tailwind.config = {
           <figcaption class="font-script">Refugi de Restanca<br><span class="whitespace-nowrap" style="font-size: 11px">(22-07-2026)</span></figcaption>
         </figure>
         <div class="flex flex-col gap-gutter-sm justify-center text-center sm:text-left">
-          <h2 class="font-headline text-headline-md"><span data-l="ca">El nostre casament a la Vall d'Aran</span><span data-l="es">Nuestra boda en el Valle</span></h2>
+          <h2 class="font-headline text-headline-md"><span data-l="ca">El nostre casament a la Vall d'Aran</span><span data-l="es">Nuestra boda en el Valle de Arán</span></h2>
           <p class="text-body-md text-light-on-surface-variant"><span data-l="ca">En aquestes muntanyes hem viscut junts experiències inoblidables. Ens fa molt feliços poder compartir amb vosaltres un dia tan especial, que recordarem per sempre.</span><span data-l="es">En estas montañas hemos vivido juntos experiencias inolvidables. Nos hace muy felices poder compartir con vosotros un día tan especial, que recordaremos para siempre.&nbsp;</span></p>
         </div>
       </article>
