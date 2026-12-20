@@ -916,6 +916,7 @@ tailwind.config = {
       var q = new URLSearchParams();
       Object.keys(data).forEach(function (k) { q.set(k, data[k] || ''); });
       q.set('lang', (window.__lang && __lang()) || 'ca');
+      q.set('rid', Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
       href = CONFIG.sheetUrl + '?' + q.toString();
     } else if (CONFIG.googleFormUrl) {
       var u = new URL(CONFIG.googleFormUrl);
