@@ -235,6 +235,15 @@ tailwind.config = {
   .pile .p1 { left: 0; top: 18px; transform: rotate(-7deg); z-index: 1; }
   .pile .p2 { right: 0; top: 0; transform: rotate(5deg); z-index: 2; }
   .pile .p3 { left: 26%; top: 120px; transform: rotate(-1.5deg); z-index: 3; }
+  .prisma-wrap { display: flex; justify-content: center; }
+  .prisma-btn { border-radius: 14px; line-height: 0; box-shadow: 0 2px 8px rgba(0,0,0,.18); transition: transform .2s ease, box-shadow .2s ease; }
+  .prisma-btn:hover { transform: translateY(-1px) scale(1.05); box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  .prisma-btn:focus-visible { outline: 2px solid #2F4A3B; outline-offset: 3px; }
+  .prisma-btn[aria-expanded="true"] { transform: scale(.94); }
+  .prisma-txt { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 6px; border-top: 1px solid #DCE4DC; font-size: 15px; line-height: 1.6; text-align: left; animation: prisma-in .5s ease; }
+  .prisma-txt[hidden] { display: none; }
+  .prisma-txt .prisma-lema { font-style: italic; text-align: center; font-size: 17px; }
+  @keyframes prisma-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
   .pile:not(.four) { width: calc(100% - 40px); max-width: 360px; margin-left: auto; margin-right: auto; }
   .pile.four { height: auto; margin: 4px 0 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
   .pile.four figure { position: relative; left: auto; right: auto; top: auto; z-index: auto; padding: 5px 5px 16px; }
@@ -567,6 +576,17 @@ tailwind.config = {
             <button id="copy-iban" type="button" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-md text-light-primary hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span><span id="copy-label">Copiar</span></button>
           </div>
           <span class="text-label-md text-light-on-surface-variant">Titular: Carla Mariscal</span>
+        </div>
+        <div class="prisma-wrap">
+          <button type="button" id="prisma-btn" class="prisma-btn" aria-expanded="false" aria-controls="prisma-txt"><span class="sr-only"><span data-l="ca">Llegeix més sobre el regal</span><span data-l="es">Lee más sobre el regalo</span></span><svg viewBox="0 0 100 100" width="56" height="56" aria-hidden="true" focusable="false"><defs><linearGradient id="prisma-luz" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="prisma-clip"><rect width="100" height="100" rx="14"/></clipPath></defs><g clip-path="url(#prisma-clip)"><rect width="100" height="100" fill="#0B0B0B"/><line x1="-2" y1="61" x2="36.6" y2="47.6" stroke="#fff" stroke-width="2.4"/><polygon points="36.6,46.4 61.3,44 65.8,52 36.6,48.8" fill="url(#prisma-luz)" opacity=".5"/><polygon points="61.3,44.0 100,50.0 100,54.0 62.1,45.3" fill="#E0443A"/><polygon points="62.1,45.3 100,54.0 100,58.0 62.8,46.7" fill="#F29C1F"/><polygon points="62.8,46.7 100,58.0 100,62.0 63.6,48.0" fill="#F2DC1B"/><polygon points="63.6,48.0 100,62.0 100,66.0 64.3,49.3" fill="#7DB63A"/><polygon points="64.3,49.3 100,66.0 100,70.0 65.1,50.7" fill="#6FB7CF"/><polygon points="65.1,50.7 100,70.0 100,74.0 65.8,52.0" fill="#7E5A97"/><polygon points="50,24 76,70 24,70" fill="none" stroke="#D5DCE0" stroke-width="2.6" stroke-linejoin="round"/></g></svg></button>
+        </div>
+        <div id="prisma-txt" class="prisma-txt" hidden>
+          <p class="prisma-lema"><span data-l="ca">El més important per a nosaltres és que vinguis al nostre casament.</span><span data-l="es">Lo más importante para nosotros es que vengas a nuestra boda.</span></p>
+          <p><span data-l="ca">Hem vist que aquesta frase surt a totes les invitacions de casament a les quals hem anat, així que no volíem ser menys. Per descomptat, tots els nuvis també creuen que és important posar el número de compte a la invitació, així que nosaltres també l'hem posat. Si fins aquí tot et sembla pertinent, hauries de deixar de llegir i fer el que creguis convenient, és a dir, fer-nos o no un REGAL de casament. No llegeixis més.</span><span data-l="es">Hemos visto que esta frase está en todas las invitaciones de boda a las que hemos ido, así que no queríamos ser menos. Por supuesto, todos los novios también creen que es importante poner el número de cuenta en la invitación, así que nosotros también lo hemos puesto. Si hasta aquí todo te parece pertinente, deberías dejar de leer y proceder como creas conveniente, esto es, haciéndonos o no un REGALO de boda. No leas más.</span></p>
+          <p><span data-l="ca">Si malgrat l'advertència decideixes continuar llegint, et proposem una reflexió sobre els possibles motius pels quals creiem (la Carla i en Ricard) que tu (convidat o convidada) NO ens hauries de fer un REGAL de casament. El primer possible motiu és que els diners no donen la felicitat. Són un bé material, que té el defecte que, com més obsessionat n'estàs, més s'allunyen de tu i més infeliç et fan sentir. Allò que anhelem més desesperadament sol defugir-nos amb més tenacitat que allò que busquem amb amor i calma. Però entenem el poder dels diners, «pues quien le trae al lado es hermoso, aunque sea fiero».</span><span data-l="es">Si a pesar de la advertencia decides seguir leyendo, proponemos seguir con una reflexión sobre los posibles motivos por los cuales creemos (Carla y Ricard) que tú (invitado o invitada) NO deberías hacernos un REGALO de boda. El primer posible motivo es que el dinero no da la felicidad. Es un bien material, que tiene el defecto de que, cuanto más obsesionado estás con él, más se aleja de ti y más infeliz te hace sentir. Aquello que más desesperadamente anhelamos suele rehuirnos con más tenacidad que aquello que buscamos con amor y sosiego. Mas comprendemos el poder del dinero, «pues quien le trae al lado es hermoso, aunque sea fiero».</span></p>
+          <p><span data-l="ca">El segon motiu d'aquesta reflexió és aclarir si realment existeixen els regals de casament o si es tracta d'un gran eufemisme per exigir-te un pagament perquè vinguis al nostre casament a canvi de donar-te menjar (i beure). Seràs amic nostre si no ens fas cap REGAL? Pensarem o parlarem malament de tu? Nosaltres som de la ferma opinió que SÍ, és clar que els diners donen la felicitat, i SÍ, és clar que pensarem i parlarem malament de tu si no ens fas un REGAL. Per aquest motiu, creiem fermament que SÍ que ho has de fer i que la reflexió anterior no té cap sentit.</span><span data-l="es">El segundo motivo de esta reflexión es el de aclarar si realmente existen los regalos de boda o si se trata de un gran eufemismo para exigirte un pago para que vengas a nuestra boda a cambio de darte de comer (y beber). ¿Serás nuestro amigo si no nos haces REGALO? ¿Pensaremos o hablaremos mal de ti? Nosotros somos de la firme opinión de que SÍ, por supuesto que el dinero da la felicidad y SÍ, por supuesto que pensaremos y hablaremos mal de ti si no nos haces un REGALO. Por este motivo, creemos firmemente en que SÍ debes hacerlo y que la reflexión anterior carece de sentido alguno.</span></p>
+          <p><span data-l="ca">Indubtablement, estàs en el teu dret de no fer-ho, però nosaltres ho sabrem i actuarem en conseqüència. Quina conseqüència? Principalment, asseure tots els desconsiderats a la mateixa taula perquè tothom sàpiga qui són, a més de possiblement no servir-los menjar. Almenys no el mateix menjar que a la resta de convidats més considerats que sí que ens han fet un REGAL. Com veus, organitzar un casament és complicat, així que no ens ho compliquis més.</span><span data-l="es">Indudablemente, estás en tu derecho de no hacerlo, mas nosotros lo sabremos y actuaremos en consecuencia. ¿Que qué consecuencia? Principalmente la de sentar a todos los desconsiderados en la misma mesa para que todo el mundo sepa quiénes son, además de posiblemente no servirles comida. Por lo menos no la misma comida que al resto de los invitados más considerados que sí han hecho un REGALO. Como ves, organizar una boda es complicado, así que no nos lo compliques más.</span></p>
+          <p><span data-l="ca">Si després d'haver llegit fins aquí, a més de sentir-te ofès, sents la necessitat de fer-nos un regal, fes-ho. No siguis tímid. Estem convençuts que aquest text t'hi haurà animat. En qualsevol cas, per a nosaltres el més important és que vinguis al nostre casament.</span><span data-l="es">Si después de haber leído hasta aquí, además de sentirte ofendido, sientes la necesidad de hacernos un regalo, hazlo. No seas tímido. Estamos convencidos de que este texto te habrá animado a ello. En cualquier caso, para nosotros lo más importante es que vengas a nuestra boda.</span></p>
         </div>
       </article>
     </section>
@@ -1155,4 +1175,15 @@ tailwind.config = {
     return user.canEdit().then(function (can) { if (can) renderBar(); });
   }).catch(function () {});
 })();
-</script></body></html>
+</script><script>
+(function () {
+  var b = document.getElementById('prisma-btn'), t = document.getElementById('prisma-txt');
+  if (!b || !t) return;
+  b.addEventListener('click', function () {
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    t.hidden = !open;
+  });
+})();
+</script>
+</body></html>
